@@ -80,31 +80,28 @@
     },
     employees: {
       title:"مدیریت کارکنان",
-      desc:"ثبت اطلاعات پرسنلی و محل فعالیت کارکنان",
+      desc:"بانک مرکزی اطلاعات پرسنل کارخانه",
       fields:[
-        ["کد پرسنلی","text",true],
         ["نام","text",true],
         ["نام خانوادگی","text",true],
-        ["شماره تماس","text"],
-        ["واحد محل کار","unit"],
+        ["کد پرسنلی","text"],
+        ["شماره تماس","tel"],
         ["سمت","text"],
+        ["واحد محل کار","unit",true],
         ["تاریخ استخدام","jalali"],
-        ["وضعیت همکاری","select",false,["فعال","غیرفعال"]],
+        ["وضعیت همکاری","select",false,["فعال","غیرفعال","مرخصی"]],
         ["توضیحات","textarea"]
       ]
     },
     attendance: {
       title:"حضور و غیاب",
-      desc:"ثبت ورود، خروج و مرخصی کارکنان",
+      desc:"ثبت وضعیت روزانه کارکنان",
       fields:[
         ["نام و نام خانوادگی","employee",true],
         ["کد پرسنلی","text"],
         ["واحد","unit"],
         ["تاریخ","jalali",true],
-        ["ساعت ورود","time"],
-        ["ساعت خروج","time"],
         ["وضعیت","select",true,["حاضر","غایب","مرخصی","مأموریت"]],
-        ["نوع مرخصی","select",false,["استحقاقی","استعلاجی","بدون حقوق","ساعتی"]],
         ["ساعت شروع مرخصی","time"],
         ["ساعت پایان مرخصی","time"],
         ["توضیحات","textarea"]
@@ -112,504 +109,606 @@
     },
     inventory: {
       title:"مدیریت انبارها",
-      desc:"ثبت موجودی، ورود و خروج اقلام انبار",
+      desc:"ثبت کالاها و کنترل موجودی",
       fields:[
         ["نام کالا","text",true],
         ["کد کالا","text"],
-        ["انبار","text",true],
-        ["واحد شمارش","select",true,["عدد","کیلوگرم","متر","بسته","لیتر"]],
+        ["نام انبار","text"],
         ["موجودی","number"],
+        ["واحد","text"],
         ["حداقل موجودی","number"],
         ["توضیحات","textarea"]
       ]
     },
     customers: {
       title:"مشتریان و سفارش‌ها",
-      desc:"مدیریت مشتریان، قطعات و سفارش‌ها",
+      desc:"مدیریت مشتریان و قطعات متعلق به آن‌ها",
       fields:[
         ["نام مشتری","text",true],
-        ["شماره تماس","text"],
-        ["نام قطعه","text"],
-        ["کد قطعه","text"],
-        ["تعداد سفارش","number"],
+        ["تلفن ثابت","tel"],
+        ["موبایل","tel"],
+        ["آدرس","textarea"],
+        ["قطعات مشتری","textarea"],
+        ["شرح سفارش","text"],
         ["تاریخ سفارش","jalali"],
-        ["وضعیت سفارش","select",false,["ثبت‌شده","در حال تولید","آماده تحویل","تحویل‌شده"]],
-        ["توضیحات","textarea"]
+        ["تعداد","number"],
+        ["وزن","number"],
+        ["وضعیت سفارش","select",false,
+          ["جدید","در حال پیگیری","تکمیل‌شده","لغوشده"]]
       ]
     },
     quality: {
       title:"کنترل کیفیت",
-      desc:"ثبت نتایج بازرسی و کنترل کیفیت",
+      desc:"ثبت بازرسی و نتایج کنترل کیفیت",
       fields:[
-        ["نام قطعه","text",true],
+        ["عنوان بازرسی","text",true],
+        ["نام قطعه","text"],
         ["کد قطعه","text"],
-        ["مرحله کنترل","unit"],
-        ["تعداد بررسی‌شده","number"],
+        ["سالن","unit"],
+        ["بازرس","text"],
         ["تعداد سالم","number"],
         ["تعداد معیوب","number"],
-        ["نتیجه","select",true,["تأیید","رد","نیازمند بررسی"]],
-        ["نام بازرس","text"],
+        ["تعداد ضایعات","number"],
+        ["نتیجه","select",false,["تأیید","نیازمند اصلاح","رد"]],
+        ["توضیحات","textarea"]
+      ]
+    },
+    users: {
+      title:"کاربران و سطح دسترسی",
+      desc:"اطلاعات کاربران سامانه",
+      fields:[
+        ["نام کاربر","text",true],
+        ["نام کاربری","text"],
+        ["سمت","text"],
+        ["واحد","unit"],
+        ["وضعیت","select",false,["فعال","غیرفعال"]]
+      ]
+    },
+    contacts: {
+      title:"ایمیل و شماره‌ها",
+      desc:"دفترچه تماس و ارتباطات",
+      fields:[
+        ["عنوان یا نام","text",true],
+        ["شماره تماس","tel"],
+        ["ایمیل","email"],
+        ["واحد یا سمت","text"],
         ["توضیحات","textarea"]
       ]
     },
     reports: {
       title:"گزارش‌ها",
-      desc:"مشاهده گزارش اطلاعات ثبت‌شده",
+      desc:"مشاهده و خروجی گرفتن از اطلاعات ثبت‌شده",
       fields:[]
-    },
-    users: {
-      title:"کاربران و سطح دسترسی",
-      desc:"تعریف حساب‌های کاربری و سطح دسترسی سامانه",
-      fields:[
-        ["نام کاربری","text",true],
-        ["نام و نام خانوادگی","text",true],
-        ["نقش","select",true,["مدیر سیستم","مدیر تولید","کاربر واحد","مشاهده‌گر"]],
-        ["واحد مجاز","unit"],
-        ["وضعیت حساب","select",true,["فعال","غیرفعال"]],
-        ["توضیحات","textarea"]
-      ]
-    },
-    contacts: {
-      title:"ایمیل و شماره‌ها",
-      desc:"ثبت راه‌های ارتباطی",
-      fields:[
-        ["عنوان","text",true],
-        ["نام شخص یا شرکت","text"],
-        ["شماره تماس","text"],
-        ["ایمیل","email"],
-        ["توضیحات","textarea"]
-      ]
     }
   };
 
-  const NAV_ITEMS = [
-    ["dashboard","داشبورد","dashboard"],
-    ["production","تولیدات کارخانه","factory"],
-    ["services","خدمات مشتریان","wrench"],
-    ["transport","ترابری","truck"],
-    ["employees","مدیریت کارکنان","users"],
-    ["attendance","حضور و غیاب","clock"],
-    ["inventory","مدیریت انبارها","boxes"],
-    ["customers","مشتریان و سفارش‌ها","handshake"],
-    ["quality","کنترل کیفیت","shield-check"],
-    ["reports","گزارش‌ها","chart"],
-    ["users","کاربران و سطح دسترسی","user-cog"],
-    ["contacts","ایمیل و شماره‌ها","phone"],
-    ["settings","تنظیمات","settings"]
-  ];
-
-  let data = {};
-  let units = [];
+  let data = loadData();
+  let units = normalizeTree(data.structure?.units || DEFAULT_UNITS);
   let current = "dashboard";
-  let previousPages = [];
+  let currentUnit = null;
   let editingId = null;
   let calendarTarget = null;
   let calendarMonth = null;
+  let pageHistory = [];
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-    data = saved && typeof saved === "object" ? saved : {};
-    units = normalizeTree(data.structure?.units || DEFAULT_UNITS);
-  } catch (error) {
-    console.error("خطا در خواندن اطلاعات:",error);
-    data = {};
-    units = normalizeTree(DEFAULT_UNITS);
+  function loadData() {
+    try {
+      const value = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      return value && typeof value === "object" && !Array.isArray(value)
+        ? value : {};
+    } catch {
+      return {};
+    }
   }
 
-  function id() {
-    return "rq_" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+  function normalizeTree(list) {
+    if (!Array.isArray(list)) return structuredClone(DEFAULT_UNITS);
+    return list.filter(x => x && typeof x === "object").map(x => ({
+      id:String(x.id || makeId()),
+      title:String(x.title || "واحد جدید"),
+      children:normalizeTree(x.children || [])
+    }));
   }
 
   function makeId() {
-    return id();
+    return "unit-" + Date.now().toString(36) +
+      "-" + Math.random().toString(36).slice(2,7);
   }
 
-  function normalizeDigits(value) {
-    return String(value ?? "").replace(/[۰-۹]/g,d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
-      .replace(/[٠-٩]/g,d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-  }
-
-  function esc(value) {
-    return String(value ?? "").replace(/[&<>"']/g,char => ({
-      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    })[char]);
-  }
-
-  function toast(message) {
-    let element = $("toast");
-    if (!element) {
-      element = document.createElement("div");
-      element.id = "toast";
-      element.className = "toast";
-      document.body.appendChild(element);
-    }
-    element.textContent = message;
-    element.classList.add("show");
-    clearTimeout(element._timer);
-    element._timer = setTimeout(() => element.classList.remove("show"),2800);
-  }
-
-  function rows(key) {
-    if (!Array.isArray(data[key])) data[key] = [];
-    return data[key];
+  function persistTree() {
+    data.structure = data.structure || {};
+    data.structure.units = units;
+    return saveData();
   }
 
   function saveData() {
     try {
-      data.structure = {units};
-      localStorage.setItem(STORE_KEY,JSON.stringify(data));
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
       return true;
     } catch (error) {
-      console.error("خطا در ذخیره اطلاعات:",error);
+      console.error(error);
       toast("ذخیره اطلاعات انجام نشد. فضای ذخیره‌سازی را بررسی کنید.");
       return false;
     }
   }
 
-  function persistTree() {
-    data.structure = {units};
-    return saveData();
+  function rows(key) {
+    return Array.isArray(data[key]) ? data[key] : [];
   }
 
-  function normalizeTree(list) {
-    if (!Array.isArray(list)) return [];
-    return list.filter(item => item && typeof item === "object").map(item => ({
-      id:String(item.id || makeId()),
-      title:String(item.title || "واحد جدید"),
-      children:normalizeTree(item.children)
-    }));
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    })[c]);
   }
 
-  function flattenUnits(list = units) {
-    const result = [];
-    for (const unit of list) {
-      result.push(unit);
-      result.push(...flattenUnits(unit.children || []));
+  function id() {
+    return window.crypto?.randomUUID?.() ||
+      "rq-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+  }
+
+  function toast(message) {
+    const el = $("toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove("show"),3000);
+  }
+
+  function on(elementId,event,callback) {
+    $(elementId)?.addEventListener(event,callback);
+  }
+
+  function normalizeDigits(value) {
+    return String(value ?? "")
+      .replace(/[۰-۹]/g,d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g,d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  }
+
+  function jalaliParts(date,timeZone = "UTC") {
+    const parts = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{
+      year:"numeric",month:"numeric",day:"numeric",timeZone
+    }).formatToParts(date);
+    const get = type => Number(parts.find(x => x.type === type)?.value);
+    return {year:get("year"),month:get("month"),day:get("day")};
+  }
+
+  function jalaliToday() {
+    const p = jalaliParts(new Date(),"Asia/Tehran");
+    return `${p.year}/${String(p.month).padStart(2,"0")}/${String(p.day).padStart(2,"0")}`;
+  }
+
+  function currentTime() {
+    return new Intl.DateTimeFormat("fa-IR",{
+      timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false
+    }).format(new Date());
+  }
+
+  function jalaliToISO(value) {
+    const normalized = normalizeDigits(value).trim().replace(/-/g,"/");
+    const match = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(normalized);
+    if (!match) return "";
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return "";
+
+    const start = Date.UTC(year + 621,2,17);
+
+    for (let offset = 0; offset <= 10; offset++) {
+      const candidate = new Date(start + offset * 86400000);
+      const p = jalaliParts(candidate);
+      if (p.year !== year || p.month !== 1 || p.day !== 1) continue;
+
+      const passedDays = month <= 6
+        ? (month - 1) * 31 + day - 1
+        : 186 + (month - 7) * 30 + day - 1;
+
+      const result = new Date(candidate.getTime() + passedDays * 86400000);
+      const check = jalaliParts(result);
+
+      return check.year === year && check.month === month && check.day === day
+        ? result.toISOString().slice(0,10) : "";
     }
+    return "";
+  }
+
+  function isoToJalali(value) {
+    if (!value) return "";
+    const date = new Date(value.length === 10 ? value + "T12:00:00Z" : value);
+    if (Number.isNaN(date.getTime())) return value;
+    const p = jalaliParts(date);
+    return `${p.year}/${String(p.month).padStart(2,"0")}/${String(p.day).padStart(2,"0")}`;
+  }
+
+  function formatDate(date) {
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{
+      dateStyle:"full",timeZone:"Asia/Tehran"
+    }).format(date);
+  }
+
+  function moduleKey(key) {
+    return definitions[key] ? key : "unit_" + key;
+  }
+
+  function flattenUnits(list = units,depth = 0,result = []) {
+    list.forEach(unit => {
+      result.push({...unit,depth});
+      flattenUnits(unit.children || [],depth + 1,result);
+    });
     return result;
   }
 
-  function findUnit(unitId,list = units,parent = null) {
+  function findUnit(value,list = units,parent = null) {
     for (const unit of list) {
-      if (unit.id === unitId) return {unit,list,parent};
-      const found = findUnit(unitId,unit.children || [],unit);
+      if (unit.id === value) return {unit,parent,list};
+      const found = findUnit(value,unit.children || [],unit);
       if (found) return found;
     }
     return null;
   }
 
   function unitFor(value) {
-    return flattenUnits().find(unit => unit.id === value) || null;
+    const found = findUnit(value);
+    return found?.unit || null;
   }
 
-  function belongsToOffice(value,list = units,inOffice = false) {
-    for (const unit of list) {
-      const insideOffice = inOffice || unit.id === "office";
-      if (unit.id === value) return insideOffice;
-      if (belongsToOffice(value,unit.children || [],insideOffice)) return true;
+  function belongsToOffice(value) {
+    let found = findUnit(value);
+    while (found?.parent) {
+      if (found.parent.id === "office") return true;
+      found = findUnit(found.parent.id);
     }
     return false;
   }
 
+  function unitOptions() {
+    return flattenUnits().map(x => ({
+      value:x.id,
+      label:"　".repeat(x.depth) + x.title
+    }));
+  }
+
   function isPieceModule(value = current) {
     if (value === "production" || value === "services") return true;
-    return Boolean(unitFor(value) && !belongsToOffice(value));
+    const unit = unitFor(value);
+    return Boolean(unit && unit.id !== "office" && !belongsToOffice(value));
   }
 
-  function moduleKey(value = current) {
-    return definitions[value] ? value : "unit_" + value;
+  function fieldsForCurrent() {
+    if (definitions[current]) return definitions[current].fields;
+    return [
+      ["نام قطعه یا فعالیت","text",true],
+      ["کد قطعه","text"],
+      ["تعداد ورودی","number"],
+      ["وزن ورودی","number"],
+      ["تعداد خروجی","number"],
+      ["وزن خروجی","number"],
+      ["مسئول یا اپراتور","text"],
+      ["توضیحات","textarea"]
+    ];
   }
 
-  function moduleTitle(value = current) {
-    return definitions[value]?.title || unitFor(value)?.title || value;
+  function allPages() {
+    return [
+      ["dashboard","داشبورد","⌂"],
+      ...flattenUnits().map(unit => [unit.id,unit.title,"▦"]),
+      ...Object.entries(definitions).map(([key,item]) => [key,item.title,"◈"]),
+      ["settings","تنظیمات","⚙"]
+    ];
   }
 
-  function getCustomerPieces(customer) {
-    return rows("customers")
-      .filter(item => item["نام مشتری"] === customer && item["نام قطعه"])
-      .map(item => item["نام قطعه"]);
+  function renderNav() {
+    const items = allPages();
+    const make = item => `
+      <button type="button" class="nav-item ${current === item[0] ? "active" : ""}"
+        data-page="${esc(item[0])}">
+        <span class="nav-icon">${item[2]}</span>
+        <span>${esc(item[1])}</span>
+      </button>`;
+
+    if ($("sideNav")) $("sideNav").innerHTML = items.map(make).join("");
+
+    if ($("bottomNav")) {
+      $("bottomNav").innerHTML = [
+        items[0],items[1],items[2],items[3],items[items.length - 1]
+      ].filter(Boolean).map(make).join("");
+    }
   }
 
-  function jalaliParts(date = new Date(),timeZone = "Asia/Tehran") {
-    const parts = new Intl.DateTimeFormat("en-US-u-ca-persian",{
-      timeZone,year:"numeric",month:"numeric",day:"numeric"
-    }).formatToParts(date);
-    return {
-      year:Number(parts.find(p => p.type === "year")?.value),
-      month:Number(parts.find(p => p.type === "month")?.value),
-      day:Number(parts.find(p => p.type === "day")?.value)
-    };
+  function navigate(page,addHistory = true) {
+    const valid = page === "dashboard" || page === "settings" ||
+      definitions[page] || unitFor(page);
+    if (!valid) return;
+
+    if (addHistory && current !== page) pageHistory.push(current);
+    current = page;
+    currentUnit = unitFor(page);
+
+    $("sidebar")?.classList.remove("open");
+    $("menuToggle")?.setAttribute("aria-expanded","false");
+
+    if ($("dashboardView")) $("dashboardView").hidden = page !== "dashboard";
+    if ($("moduleView")) $("moduleView").hidden =
+      page === "dashboard" || page === "settings";
+    if ($("settingsView")) $("settingsView").hidden = page !== "settings";
+
+    if ($("pageTitle")) {
+      $("pageTitle").textContent = page === "dashboard" ? "داشبورد" :
+        page === "settings" ? "تنظیمات" :
+        definitions[page]?.title || moduleTitle();
+    }
+
+    if ($("pageSubtitle")) {
+      $("pageSubtitle").textContent = page === "dashboard"
+        ? "نمای کلی فعالیت‌های RQ FACTORY"
+        : page === "settings"
+          ? "تنظیمات و مدیریت اطلاعات"
+          : definitions[page]?.desc || "مدیریت عملیات و اطلاعات این بخش";
+    }
+
+    const back = $("backButton");
+    if (back) back.hidden = page === "dashboard";
+
+    renderNav();
+    if (page === "dashboard") renderDashboard();
+    if (page !== "dashboard" && page !== "settings") renderModule();
+    if (page === "settings") renderSettings();
   }
 
-  function jalaliToday() {
-    const p = jalaliParts();
-    return `${p.year}/${String(p.month).padStart(2,"0")}/${String(p.day).padStart(2,"0")}`;
+  function moduleTitle() {
+    return unitFor(current)?.title || "بخش";
   }
 
-  function currentTime() {
-    return new Intl.DateTimeFormat("en-GB",{
-      timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",hour12:false
-    }).format(new Date());
+  function goBack() {
+    const previous = pageHistory.pop();
+    if (previous) navigate(previous,false);
+    else if (currentUnit && current !== currentUnit.id) navigate(currentUnit.id,false);
+    else navigate("dashboard",false);
   }
 
-  function formatDate(date) {
-    return new Intl.DateTimeFormat("fa-IR",{
-      timeZone:"Asia/Tehran",year:"numeric",month:"long",day:"numeric",
-      weekday:"long"
-    }).format(date);
+  function renderDashboard() {
+    const total = Object.keys(definitions)
+      .reduce((sum,key) => sum + rows(key).length,0) +
+      flattenUnits().reduce((sum,unit) => sum + rows(moduleKey(unit.id)).length,0);
+
+    const cards = [
+      ["کل اطلاعات ثبت‌شده",total,"▦"],
+      ["تولیدات کارخانه",rows("production").length,"⚙"],
+      ["خدمات مشتریان",rows("services").length,"◇"],
+      ["کارکنان",rows("employees").length,"♙"]
+    ];
+
+    if ($("statsGrid")) {
+      $("statsGrid").innerHTML = cards.map(card => `
+        <div class="stat-card">
+          <span>${card[2]}</span><strong>${fa(card[1])}</strong>
+          <small>${card[0]}</small>
+        </div>`).join("");
+    }
+
+    if ($("quickGrid")) {
+      $("quickGrid").innerHTML = `
+        <div class="quick-section-title">واحدهای کارخانه</div>
+        ${units.map(unit => `
+          <button type="button" class="quick-card" data-page="${esc(unit.id)}">
+            <span class="quick-icon">◈</span>
+            <strong>${esc(unit.title)}</strong>
+            <small>${unit.children.length
+              ? fa(unit.children.length) + " زیرمجموعه" : "ورود به بخش"}</small>
+          </button>`).join("")}
+        <div class="quick-section-title">مدیریت و پشتیبانی</div>
+        ${Object.entries(definitions).map(([key,item]) => `
+          <button type="button" class="quick-card" data-page="${key}">
+            <span class="quick-icon">◈</span>
+            <strong>${esc(item.title)}</strong><small>ورود به بخش</small>
+          </button>`).join("")}`;
+    }
   }
 
-  function jalaliToISO(value) {
-    const match = /^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(value);
-    if (!match) return "";
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-    if (month < 1 || month > 12 || day < 1 || day > 31) return "";
+  function getCustomerPieces(customerName) {
+    const customer = rows("customers").find(x => x["نام مشتری"] === customerName);
+    if (!customer) return [];
+    return String(customer["قطعات مشتری"] || "")
+      .split(/[\n،,;؛]+/).map(x => x.trim()).filter(Boolean);
+  }
 
-    const start = new Date(Date.UTC(year + 621,2,20));
-    const candidate = new Date(start);
-    candidate.setUTCDate(candidate.getUTCDate() + (month - 1) * 30 + day - 1);
-    const result = new Intl.DateTimeFormat("en-CA-u-ca-gregory",{
-      timeZone:"UTC",year:"numeric",month:"2-digit",day:"2-digit"
-    }).format(candidate);
-    return result;
+  function getEmployeeOptions() {
+    return rows("employees")
+      .filter(x => x["وضعیت همکاری"] !== "غیرفعال")
+      .map(x => `${x["نام"] || ""} ${x["نام خانوادگی"] || ""}`.trim())
+      .filter(Boolean);
+  }
+
+  function makeOptions(options,value) {
+    return `<option value="">انتخاب کنید</option>` +
+      options.map(option => {
+        const val = typeof option === "string" ? option : option.value;
+        const label = typeof option === "string" ? option : option.label;
+        return `<option value="${esc(val)}" ${String(value) === String(val) ? "selected" : ""}>
+          ${esc(label)}</option>`;
+      }).join("");
   }
 
   function pieceStatus(record) {
     if (record.sentAt || record["وضعیت"] === "ارسال شد") return "ارسال شد";
     const route = Array.isArray(record.route) ? record.route : [];
     const history = Array.isArray(record.workflow) ? record.workflow : [];
-    if (!route.length) return "مسیر تعریف نشده";
+    if (!route.length) return "در حال انجام فرآیند";
     const completed = route.every(stage => {
       const last = [...history].reverse().find(item => item.stage === stage);
       return last && last.status === "انجام‌شده";
     });
-    if (completed) return "آماده ارسال";
-    const active = [...history].reverse().find(item => item.status === "در حال انجام");
-    return active ? `در حال انجام: ${active.stage}` : "در انتظار شروع";
+    return completed ? "آماده ارسال" : "در حال انجام فرآیند";
   }
 
   function syncPieceStatus(record) {
-    const status = pieceStatus(record);
-    record["وضعیت گردش"] = status;
-    if (status !== "ارسال شد") record["وضعیت"] = status;
-    return status;
-  }
-
-  function makeOptions(values,selected) {
-    return `<option value="">انتخاب کنید</option>` +
-      values.map(value => `<option value="${esc(value)}" ${value === selected ? "selected" : ""}>${esc(value)}</option>`).join("");
-  }
-
-  function fieldControl(field,index,record = {}) {
-    const [label,type,required,options] = field;
-    const value = record[label] ?? "";
-    const name = "f" + index;
-    const req = required ? "required" : "";
-    if (type === "textarea") {
-      return `<textarea name="${name}" ${req}>${esc(value)}</textarea>`;
-    }
-    if (type === "select") {
-      return `<select name="${name}" ${req}>${makeOptions(options || [],value)}</select>`;
-    }
-    if (type === "unit") {
-      return `<select name="${name}" ${req}>${makeOptions(flattenUnits().map(x => x.title),value)}</select>`;
-    }
-    if (type === "customer") {
-      return `<select name="${name}" ${req} data-customer-select>${makeOptions(rows("customers").map(x => x["نام مشتری"]).filter(Boolean),value)}</select>`;
-    }
-    if (type === "customerPiece") {
-      return `<select name="${name}" ${req} data-piece-select>${makeOptions(getCustomerPieces(record["نام مشتری"]),value)}</select>`;
-    }
-    if (type === "employee") {
-      return `<select name="${name}" ${req}>${makeOptions(rows("employees").map(x => `${x["نام"] || ""} ${x["نام خانوادگی"] || ""}`.trim()).filter(Boolean),value)}</select>`;
-    }
-    if (type === "jalali") {
-      return `<div class="jalali-field"><input name="${name}" value="${esc(value)}" placeholder="۱۴۰۵/۰۱/۰۱" ${req}><button type="button" class="calendar-open" data-calendar="${name}">▦</button></div>`;
-    }
-    return `<input name="${name}" type="${type === "number" ? "number" : type === "email" ? "email" : type === "time" ? "time" : "text"}" value="${esc(value)}" ${type === "number" ? 'min="0" step="any"' : ""} ${req}>`;
-  }
-
-  function on(idValue,event,handler) {
-    const element = $(idValue);
-    if (element) element.addEventListener(event,handler);
-  }
-
-  function navigate(page,push = true) {
-    if (push && current !== page) previousPages.push(current);
-    current = page;
-    editingId = null;
-    closeCalendar();
-
-    const dashboard = $("dashboardView");
-    const module = $("moduleView");
-    const settings = $("settingsView");
-    const report = $("reportsView");
-
-    if (dashboard) dashboard.hidden = page !== "dashboard";
-    if (module) module.hidden = !definitions[page] && !unitFor(page);
-    if (settings) settings.hidden = page !== "settings";
-    if (report) report.hidden = page !== "reports";
-
-    if (page === "dashboard") renderDashboard();
-    else if (page === "settings") renderSettings();
-    else if (page === "reports") renderReports();
-    else renderModule();
-
-    const title = $("pageTitle");
-    if (title) title.textContent = page === "dashboard" ? "داشبورد" : page === "settings" ? "تنظیمات" : moduleTitle(page);
-
-    document.querySelectorAll("[data-page]").forEach(item => {
-      item.classList.toggle("active",item.dataset.page === page);
-    });
-    $("backButton")?.classList.toggle("hidden",previousPages.length === 0);
-    $("sidebar")?.classList.remove("open");
-  }
-
-  function goBack() {
-    const page = previousPages.pop() || "dashboard";
-    navigate(page,false);
-    $("backButton")?.classList.toggle("hidden",previousPages.length === 0);
-  }
-
-  function renderNav() {
-    const nav = $("sidebarNav");
-    if (!nav) return;
-    const items = [...NAV_ITEMS];
-    for (const unit of units) {
-      items.push([unit.id,unit.title,"layers"]);
-    }
-    nav.innerHTML = items.map(([page,title,icon]) => `
-      <button type="button" class="nav-item" data-page="${esc(page)}">
-        <span class="nav-icon" data-icon="${esc(icon)}"></span>
-        <span>${esc(title)}</span>
-      </button>`).join("");
-  }
-
-  function renderDashboard() {
-    const root = $("dashboardView");
-    if (!root) return;
-    const totalProduction = rows("production").length;
-    const totalServices = rows("services").length;
-    const totalEmployees = rows("employees").length;
-    const pending = [...rows("production"),...rows("services")]
-      .filter(item => !item.sentAt && pieceStatus(item) !== "آماده ارسال").length;
-
-    root.innerHTML = `
-      <div class="dashboard-welcome">
-        <h2>مدیریت هوشمند کارخانه</h2>
-        <p id="todayLabel"></p>
-      </div>
-      <div class="dashboard-stats">
-        <div class="stat-card"><span>تولیدات کارخانه</span><strong>${fa(totalProduction)}</strong></div>
-        <div class="stat-card"><span>خدمات مشتریان</span><strong>${fa(totalServices)}</strong></div>
-        <div class="stat-card"><span>کارکنان</span><strong>${fa(totalEmployees)}</strong></div>
-        <div class="stat-card"><span>قطعات در گردش</span><strong>${fa(pending)}</strong></div>
-      </div>
-      <div class="dashboard-section">
-        <h3>دسترسی سریع</h3>
-        <div class="dashboard-actions">
-          ${NAV_ITEMS.filter(item => !["dashboard","settings","reports"].includes(item[0]))
-            .map(([page,title]) => `<button type="button" class="dashboard-action" data-page="${esc(page)}">${esc(title)}</button>`).join("")}
-        </div>
-      </div>
-      <div class="dashboard-section">
-        <h3>واحدهای کارخانه</h3>
-        <div class="dashboard-actions">
-          ${units.map(unit => `<button type="button" class="dashboard-action" data-page="${esc(unit.id)}">${esc(unit.title)}</button>`).join("")}
-        </div>
-      </div>`;
-    updateDate();
+    record["وضعیت"] = pieceStatus(record);
+    return record["وضعیت"];
   }
 
   function renderModule() {
-    const root = $("moduleView");
-    if (!root) return;
-    const key = moduleKey();
+    const fields = fieldsForCurrent();
+    const key = moduleKey(current);
+    const search = ($("searchInput")?.value || "").trim().toLowerCase();
     const list = rows(key);
-    const definition = definitions[current];
-    const title = moduleTitle();
-    const query = normalizeDigits($("searchInput")?.value || "").trim().toLowerCase();
+    const pieceModule = isPieceModule();
 
-    root.innerHTML = `
-      <div class="module-heading">
-        <div><h2>${esc(title)}</h2><p>${esc(definition?.desc || "مدیریت اطلاعات این واحد")}</p></div>
-        <button type="button" class="btn btn-primary" id="moduleAddBtn">افزودن اطلاعات +</button>
-      </div>
-      <div class="module-summary">تعداد رکوردها: ${fa(list.length)}</div>
-      <div class="record-list">
-        ${list.filter(record => !query || JSON.stringify(record).toLowerCase().includes(query))
-          .map(record => renderRecord(record)).join("") || `<div class="empty-state">هنوز اطلاعاتی ثبت نشده است.</div>`}
-      </div>`;
-    on("moduleAddBtn","click",() => openForm());
+    if ($("moduleIntro")) {
+      const found = findUnit(current);
+      const children = found?.unit.children || [];
+      $("moduleIntro").innerHTML = `
+        <div class="module-description">
+          ${esc(definitions[current]?.desc || "مدیریت اطلاعات " + moduleTitle())}
+        </div>
+        ${children.length ? `
+          <div class="subunit-list">
+            ${children.map(child => `
+              <button type="button" class="btn btn-outline subunit-button"
+                data-page="${esc(child.id)}">${esc(child.title)}</button>`).join("")}
+          </div>` : ""}
+        ${found?.parent ? `<div class="current-subunit">زیرمجموعه: ${esc(moduleTitle())}</div>` : ""}`;
+    }
+
+    if ($("tableHead")) {
+      $("tableHead").innerHTML = `<th>ردیف</th>
+        ${fields.map(field => `<th>${esc(field[0])}</th>`).join("")}
+        ${pieceModule ? "<th>وضعیت فرآیند</th>" : ""}
+        <th>عملیات</th>`;
+    }
+
+    const filtered = list.filter(record =>
+      Object.values(record).join(" ").toLowerCase().includes(search)
+    );
+
+    if ($("tableBody")) {
+      $("tableBody").innerHTML = filtered.map((record,index) => {
+        const status = pieceModule ? pieceStatus(record) : "";
+        const statusClass = status === "آماده ارسال" ? "ready" :
+          status === "ارسال شد" ? "sent" : "working";
+
+        return `<tr>
+          <td>${fa(index + 1)}</td>
+          ${fields.map(field => {
+            let value = record[field[0]];
+            if (field[1] === "jalali" && value) value = isoToJalali(value);
+            return `<td>${esc(value) || "—"}</td>`;
+          }).join("")}
+          ${pieceModule ? `<td><span class="process-status ${statusClass}">
+            ${esc(status)}</span>
+            ${status === "ارسال شد" && record["تاریخ ارسال"]
+              ? `<small>${esc(record["تاریخ ارسال"])}</small>` : ""}
+          </td>` : ""}
+          <td class="table-actions">
+            <button type="button" class="btn btn-outline" data-edit="${esc(record.id)}">ویرایش</button>
+            <button type="button" class="btn btn-danger" data-delete="${esc(record.id)}">حذف</button>
+            ${pieceModule ? `<button type="button" class="btn btn-outline"
+              data-flow="${esc(record.id)}">گردش قطعه</button>` : ""}
+            ${current === "services" ? `<button type="button" class="btn btn-primary"
+              data-service-exit="${esc(record.id)}">
+              ${record.sentAt ? "مشاهده خروج" : "ثبت خروج"}
+            </button>` : ""}
+          </td>
+        </tr>`;
+      }).join("");
+    }
+
+    if ($("emptyState")) $("emptyState").hidden = filtered.length !== 0;
   }
 
-  function renderRecord(record) {
-    const title = record["نام قطعه"] || record["نام مشتری"] || record["نام کالا"] ||
-      record["شرح مأموریت"] || record["نام"] || record["عنوان"] || record["نام قطعه یا فعالیت"] || "رکورد";
-    const status = record["وضعیت گردش"] || record["وضعیت"] || "";
-    const workflow = isPieceModule() ? `
-      <button type="button" class="btn btn-outline" data-workflow="${esc(record.id)}">گردش قطعه</button>` : "";
-    const serviceExit = current === "services" ? `
-      <button type="button" class="btn btn-outline" data-service-exit="${esc(record.id)}">ثبت خروج</button>
-      ${record.sentAt ? `<span class="sent-stamp">ارسال شد</span>` : ""}` : "";
-    return `
-      <article class="record-card">
-        <div class="record-card-main">
-          <h3>${esc(title)}</h3>
-          <p>${esc(record["کد قطعه"] || record["شماره تماس"] || record["واحد محل کار"] || "")}</p>
-          ${status ? `<span class="record-status">${esc(status)}</span>` : ""}
-        </div>
-        <div class="record-card-actions">
-          ${workflow}${serviceExit}
-          <button type="button" class="btn btn-outline" data-edit="${esc(record.id)}">ویرایش</button>
-          <button type="button" class="btn btn-danger" data-delete="${esc(record.id)}">حذف</button>
-        </div>
-      </article>`;
-  }
+  function renderField(field,index,record) {
+    const [label,type,required,options] = field;
+    const fieldId = "field_" + index;
+    let value = record[label] ?? "";
+    if (type === "jalali" && value) value = isoToJalali(value);
 
-  function renderReports() {
-    const root = $("reportsView");
-    if (!root) return;
-    const keys = Object.keys(definitions);
-    root.innerHTML = `
-      <h2>گزارش اطلاعات سامانه</h2>
-      <div class="report-grid">
-        ${keys.map(key => `<div class="stat-card"><span>${esc(definitions[key].title)}</span><strong>${fa(rows(key).length)}</strong></div>`).join("")}
+    let input = "";
+
+    if (type === "textarea") {
+      input = `<textarea id="${fieldId}" name="f${index}" ${required ? "required" : ""}>${esc(value)}</textarea>`;
+    } else if (type === "select") {
+      input = `<select id="${fieldId}" name="f${index}" ${required ? "required" : ""}>
+        ${makeOptions(options || [],value)}</select>`;
+    } else if (type === "unit") {
+      input = `<select id="${fieldId}" name="f${index}" ${required ? "required" : ""}>
+        ${makeOptions(unitOptions(),value)}</select>`;
+    } else if (type === "customer") {
+      const customers = rows("customers").map(x => x["نام مشتری"]).filter(Boolean);
+      input = `<select id="${fieldId}" name="f${index}" data-customer-select ${required ? "required" : ""}>
+        ${makeOptions(customers,value)}</select>`;
+    } else if (type === "customerPiece") {
+      const pieces = getCustomerPieces(record["نام مشتری"] || "");
+      input = `<select id="${fieldId}" name="f${index}" data-piece-select ${required ? "required" : ""}>
+        ${makeOptions(pieces,value)}</select>`;
+    } else if (type === "employee") {
+      input = `<select id="${fieldId}" name="f${index}" data-employee-select ${required ? "required" : ""}>
+        ${makeOptions(getEmployeeOptions(),value)}</select>`;
+    } else if (type === "jalali") {
+      input = `<div class="jalali-field">
+        <input id="${fieldId}" name="f${index}" type="text" class="jalali-input"
+          placeholder="۱۴۰۵/۰۱/۰۱" value="${esc(value)}" autocomplete="off" ${required ? "required" : ""}>
+        <button type="button" class="calendar-open" data-calendar="${fieldId}">▦</button>
       </div>`;
+    } else {
+      input = `<input id="${fieldId}" name="f${index}" type="${type}"
+        value="${esc(value)}" ${required ? "required" : ""}
+        ${type === "number" ? 'min="0" step="any"' : ""}>`;
+    }
+
+    return `<label class="form-field" for="${fieldId}">
+      <span>${esc(label)}${required ? " *" : ""}</span>${input}</label>`;
   }
 
   function openForm(recordId = null) {
-    const dialog = $("recordDialog");
-    const form = $("recordForm");
-    const fieldsRoot = $("formFields");
-    if (!dialog || !form || !fieldsRoot) return;
+    const fields = fieldsForCurrent();
+    const key = moduleKey(current);
     editingId = recordId;
-    const record = recordId ? rows(moduleKey()).find(item => item.id === recordId) || {} : {};
-    const fields = definitions[current]?.fields || [
-      ["عنوان","text",true],["مسئول","text"],["توضیحات","textarea"]
-    ];
-    fieldsRoot.innerHTML = fields.map((field,index) => `
-      <label class="form-field"><span>${esc(field[0])}${field[2] ? " *" : ""}</span>
-      ${fieldControl(field,index,record)}</label>`).join("");
-    form.querySelectorAll("[data-calendar]").forEach(button => {
-      button.addEventListener("click",() => openCalendar(button.dataset.calendar));
-    });
-    const customer = form.querySelector("[data-customer-select]");
-    if (customer) customer.addEventListener("change",() => updateCustomerPieceSelect(customer));
-    dialog.hidden = false;
+    const record = recordId ? rows(key).find(item => item.id === recordId) : {};
+
+    if (recordId && !record) {
+      toast("رکورد موردنظر پیدا نشد.");
+      editingId = null;
+      return;
+    }
+
+    if ($("dialogTitle")) $("dialogTitle").textContent =
+      recordId ? "ویرایش اطلاعات" : "ثبت اطلاعات جدید";
+    if (!$("formFields")) return;
+
+    $("formFields").innerHTML = fields
+      .map((field,index) => renderField(field,index,record || {})).join("");
+
+    if (current === "services" && !recordId) {
+      $("formFields").insertAdjacentHTML("beforeend",`
+        <div class="form-field">
+          <span>زمان ثبت ورود</span>
+          <input type="text" value="${esc(jalaliToday() + " - " + currentTime())}" disabled>
+          <small>تاریخ و ساعت ورود هنگام ذخیره ثبت می‌شود.</small>
+        </div>`);
+    }
+
+    if ($("recordDialog")?.showModal) $("recordDialog").showModal();
+    else $("recordDialog")?.setAttribute("open","");
   }
 
   function closeForm() {
     const dialog = $("recordDialog");
-    if (dialog) dialog.hidden = true;
+    if (dialog?.close && dialog.open) dialog.close();
+    else dialog?.removeAttribute("open");
     editingId = null;
+    closeCalendar();
   }
 
   function validateAttendance(record) {
-    const start = record["ساعت شروع مرخصی"];
-    const end = record["ساعت پایان مرخصی"];
+    if (record["وضعیت"] !== "مرخصی") return true;
+    const start = record["ساعت شروع مرخصی"] || "";
+    const end = record["ساعت پایان مرخصی"] || "";
+    if (Boolean(start) !== Boolean(end)) {
+      toast("برای مرخصی ساعتی باید ساعت شروع و پایان هر دو وارد شوند.");
+      return false;
+    }
     if (start && end && end <= start) {
       toast("ساعت پایان مرخصی باید بعد از ساعت شروع باشد.");
       return false;
@@ -619,9 +718,7 @@
 
   function submitForm(event) {
     event.preventDefault();
-    const fields = definitions[current]?.fields || [
-      ["عنوان","text",true],["مسئول","text"],["توضیحات","textarea"]
-    ];
+    const fields = fieldsForCurrent();
     const form = $("recordForm");
     if (!form) return;
 
@@ -1215,39 +1312,6 @@
     on("extraBackup","click",downloadBackup);
   }
 
-  function ensureDefaultOfficeUnits() {
-    let changed = false;
-    let office = units.find(unit => unit.id === "office");
-
-    if (!office) {
-      office = {
-        id:"office",
-        title:"اداری",
-        children:[
-          {id:"production-manager",title:"مدیر تولید",children:[]},
-          {id:"human-resources",title:"نیروی انسانی",children:[]},
-          {id:"planning",title:"برنامه‌ریزی",children:[]}
-        ]
-      };
-      units.push(office);
-      changed = true;
-    } else {
-      office.children = Array.isArray(office.children) ? office.children : [];
-      const defaults = [
-        ["production-manager","مدیر تولید"],
-        ["human-resources","نیروی انسانی"],
-        ["planning","برنامه‌ریزی"]
-      ];
-      for (const [unitId,title] of defaults) {
-        if (!office.children.some(child => child.id === unitId)) {
-          office.children.push({id:unitId,title,children:[]});
-          changed = true;
-        }
-      }
-    }
-    return changed;
-  }
-
   function updateDate() {
     const el = $("todayLabel");
     if (el) el.textContent = formatDate(new Date());
@@ -1281,16 +1345,33 @@
         deleteRecord(target.dataset.delete);
         return;
       }
-      if (target.dataset.workflow) {
-        openWorkflow(target.dataset.workflow);
+      if (target.dataset.flow) {
+        openWorkflow(target.dataset.flow);
         return;
       }
       if (target.dataset.serviceExit) {
         registerServiceExit(target.dataset.serviceExit);
         return;
       }
-      if (target.dataset.calendar) {
-        openCalendar(target.dataset.calendar);
+      if (target.dataset.calendar) openCalendar(target.dataset.calendar);
+    });
+
+    $("formFields")?.addEventListener("change",event => {
+      if (event.target.matches("[data-customer-select]")) {
+        updateCustomerPieceSelect(event.target);
+      }
+
+      if (event.target.matches("[data-employee-select]")) {
+        const employee = rows("employees").find(x =>
+          `${x["نام"] || ""} ${x["نام خانوادگی"] || ""}`.trim() === event.target.value
+        );
+        const fields = $("formFields");
+        const code = fields?.querySelector('[name="f1"]');
+        const unit = fields?.querySelector('[name="f2"]');
+        if (employee) {
+          if (code) code.value = employee["کد پرسنلی"] || "";
+          if (unit) unit.value = employee["واحد محل کار"] || "";
+        }
       }
     });
 
@@ -1361,6 +1442,39 @@
         navigator.serviceWorker.register("./sw.js").catch(console.warn);
       });
     }
+  }
+
+  function ensureDefaultOfficeUnits() {
+    let changed = false;
+    let office = units.find(unit => unit.id === "office");
+
+    if (!office) {
+      office = {
+        id:"office",
+        title:"اداری",
+        children:[
+          {id:"production-manager",title:"مدیر تولید",children:[]},
+          {id:"human-resources",title:"نیروی انسانی",children:[]},
+          {id:"planning",title:"برنامه‌ریزی",children:[]}
+        ]
+      };
+      units.push(office);
+      changed = true;
+    } else {
+      office.children = Array.isArray(office.children) ? office.children : [];
+      const defaults = [
+        ["production-manager","مدیر تولید"],
+        ["human-resources","نیروی انسانی"],
+        ["planning","برنامه‌ریزی"]
+      ];
+      for (const [unitId,title] of defaults) {
+        if (!office.children.some(child => child.id === unitId)) {
+          office.children.push({id:unitId,title,children:[]});
+          changed = true;
+        }
+      }
+    }
+    return changed;
   }
 
   if (document.readyState === "loading") {
